@@ -1,0 +1,35 @@
+{
+  "agentsDir": "agents",
+  "dataDir": "data",
+  "timeZone": "America/New_York",
+  "prompt": {
+    "memoryFiles": ["AGENTS.md", "MEMORY.md"],
+    "maxReplyChars": 3500,
+    "systemFooter": "Reply with the actual response only. Be concise and do not describe internal bridge mechanics."
+  },
+  "runner": {
+    "type": "codex",
+    "command": "codex",
+    "args": ["exec", "--skip-git-repo-check", "-"],
+    "timeoutMs": 900000
+  },
+  "sources": [
+    {
+      "type": "stdin",
+      "agent": "dev"
+    }
+  ],
+  "sinks": {
+    "default": {
+      "type": "stdout"
+    }
+  },
+  "reminders": {
+    "enabled": true,
+    "pollMs": 60000
+  },
+  "recovery": {
+    "enabled": true,
+    "retryMinutes": 15
+  }
+}

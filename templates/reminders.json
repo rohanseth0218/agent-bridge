@@ -1,0 +1,8 @@
+[
+  {
+    "id": "daily-checkin",
+    "prompt": "Review open work, update MEMORY.md if needed, and report only anything important.",
+    "dailyAt": "09:00",
+    "lastRun": null
+  }
+]

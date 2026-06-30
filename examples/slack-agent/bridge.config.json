@@ -1,0 +1,31 @@
+{
+  "agentsDir": "agents",
+  "dataDir": "data",
+  "timeZone": "America/New_York",
+  "runner": {
+    "type": "codex",
+    "command": "codex",
+    "args": ["exec", "--skip-git-repo-check", "-"],
+    "timeoutMs": 900000
+  },
+  "sources": [
+    {
+      "type": "slack",
+      "channelPattern": "^agent-",
+      "pollMs": 10000
+    }
+  ],
+  "sinks": {
+    "default": {
+      "type": "slack"
+    }
+  },
+  "reminders": {
+    "enabled": true,
+    "pollMs": 60000
+  },
+  "recovery": {
+    "enabled": true,
+    "retryMinutes": 15
+  }
+}
